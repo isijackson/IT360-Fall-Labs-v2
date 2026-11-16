@@ -271,14 +271,14 @@ owner is never refused.
 **Validation 3.**
 
 ```bash
-gcloud logging read 'resource.type="iap_web"' --limit=20 \
+gcloud logging read 'protoPayload.methodName="AuthorizeUser"' --limit=20 \
   --format='table(timestamp,protoPayload.authenticationInfo.principalEmail,protoPayload.status.message)'
 ```
 
-A granted event and the denied event side by side. Screenshot 4. If the `iap_web` filter
-returns nothing although Data Access logs were on before the test, query by service instead:
-`gcloud logging read 'protoPayload.serviceName="iap.googleapis.com" protoPayload.methodName="AuthorizeUser"' --limit=20`
-with the same `--format`.
+A granted event and the denied event side by side. Screenshot 4. On the 2026-11-15 run IAP logged its
+decisions with resource type `gce_backend_service`, so the older filter `resource.type="iap_web"`
+returned nothing; filter on the method name as above. Unsigned requests appear as `Permission Denied.`
+with no principal.
 
 Compliance paragraph: map to HIPAA 164.312(a)(1) access control and 164.312(b) audit
 controls. IAP enforces identity before any patient-coded data is served, access is granted
@@ -380,3 +380,4 @@ cluster in us-east1-b), and a verification run on 2026-10-31 (same project and z
 | 4.4 (2026-10-29) | same steps in us-east1-b (us-central1 external IPs nearly all in use); EXTERNAL-IP 34.139.151.51 served the app; port 5000 unreachable from the internet, reachable from a pod; scaled to 3 with the same IP; rolled back |
 | 4.5 (2026-10-30) | consent screen and client `timesheet-iap` created in the console; `deploy-lab4-3.sh` with the client pair; static IP 34.36.37.188, host 34-36-37-188.nip.io; certificate Active after 18 minutes; grant, Google sign-in, app behind IAP; SetIamPolicy history read; the AuthorizeUser query was empty because Data Access logs were switched on after the test (the script now does it first); rolled back |
 | 4.3 and 4.4 (2026-10-31) | `curl -s localhost:3000/api/health` printed `{"status":"ok"}`; with the backend stopped `curl -m 5` through port 3000 returned 504 after 2.0 s; `gcloud artifacts docker images list ... --include-tags` showed TAGS `1.0` for both images (without `--include-tags` there is no tag column); port 5000 on the external IP returned `000`; the busybox probe printed the saved visits; the frontend pods showed RESTARTS 3, and `kubectl logs <pod> --previous` ended with `nginx: [emerg] host not found in upstream "backend"`. Lab 4.5 was not re-run |
+| 4.3, 4.4 and 4.5 (2026-11-15) | the v2 student guides end to end. 4.3 on a Mac (Docker 28.4.0, Node 24): API on 5001, Vite with `API=http://localhost:5001`, both containers Up, backend stopped → HTTP 504 in 2.0 s, fresh clone + README commands → both Up. 4.4 in Cloud Shell (Docker 29.9.3): first cluster attempt failed with `Quota 'SSD_TOTAL_GB' exceeded` (two Week 3 Autopilot clusters in us-central1), recreated with `--disk-type pd-standard --disk-size 50` and RUNNING in 6.5 min; images in Artifact Registry; backend 1/1 and frontend 2/2 in 45 s; EXTERNAL-IP 34.41.243.217; port 5000 timed out from the internet, the busybox probe printed the visits; scaled to 3 with the same IP. 4.5: without an OAuth client IAP answered `Empty Google Account OAuth client ID(s)/secret(s).`; with the `timesheet-iap` client ID, static IP 8.232.54.173, certificate Active in 17 min, every unsigned request 302 to accounts.google.com, frontend patched to ClusterIP (old IP returned 000, the HTTPS path kept working), role granted with `gcloud iap web add-iam-policy-binding`; `AuthorizeUser` and `SetIamPolicy` entries in the audit log (resource type `gce_backend_service`). A full sign-in was not completed (needs the client secret and a browser) |

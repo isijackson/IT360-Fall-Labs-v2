@@ -38,5 +38,5 @@ for i in $(seq 1 60); do S=$(kubectl get managedcertificate timesheet-cert -o js
 kubectl get ingress timesheet-ingress
 echo "Open https://$HOST in a private window: Google sign-in first, then the app for granted accounts, 'You don't have access' for others."
 echo "Then remove the plain-HTTP path from Lab 4.4: kubectl patch service frontend -p '{\"spec\":{\"type\":\"ClusterIP\"}}'  (kubectl get svc frontend: no EXTERNAL-IP)"
-echo "Logs: gcloud logging read 'resource.type=\"iap_web\"' --limit=20 --project=$PROJECT --format='table(timestamp,protoPayload.authenticationInfo.principalEmail,protoPayload.status.message)'"
+echo "Logs: gcloud logging read 'protoPayload.methodName=\"AuthorizeUser\"' --limit=20 --project=$PROJECT --format='table(timestamp,protoPayload.authenticationInfo.principalEmail,protoPayload.status.message)'"
 echo "LAB4_3_DEPLOY_DONE"
