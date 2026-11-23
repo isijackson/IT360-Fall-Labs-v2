@@ -1,7 +1,7 @@
 # IT 360 Cloud Integration: Fall 2026 Labs (v2)
 
 Lab guides, scripts, YAML and sample code for **IT 360 Cloud Integration** at Ensign College.
-Weeks 1 to 4 are published; later weeks are added as the course progresses.
+Weeks 1 to 5 are published; later weeks are added as the course progresses.
 
 ## Get the files
 
@@ -17,6 +17,7 @@ Weeks 1 to 4 are published; later weeks are added as the course progresses.
 | 2 | [Week 2 labs](Week%202%20labs) | CI/CD for a React app with GitHub and Azure, Lab 2B (grow the app and practise CI/CD), the class demo app |
 | 3 | [Week 3 labs](Week%203%20labs) | Lab 1: Kubernetes on GKE with Helm and a NetworkPolicy. Lab 2: Docker and a Jenkins CI/CD pipeline |
 | 4 | [Week 4 labs](Week%204%20labs/timpanogos-timesheet) | The Timpanogos nurse timesheet: build and containerize it (Lab 1), deploy it to GKE with a private backend (Lab 2), secure it with Identity-Aware Proxy (Lab 3) |
+| 5 | [Week 5 labs](Week%205%20labs/service-accounts-bigquery) | Service accounts and BigQuery from Compute Engine: a VM queries BigQuery with no key file, and a VM without the role is refused (Lab 5.2) |
 
 ### Week 3 at a glance
 
@@ -41,6 +42,17 @@ All three guides are in [`Week 4 labs/timpanogos-timesheet`](Week%204%20labs/tim
 
 Each guide starts by downloading the folder for you (no `git clone` needed). For Lab 1 your team pushes the
 folder to **its own** `timesheet` repository; Lab 2 adds the edited `k8s/` files to it.
+
+### Week 5 at a glance
+
+Week 5 has one class session (Tuesday); Thursday is Thanksgiving. Start the lab in class and finish it as a team by the due date in Canvas.
+
+| Lab | Student guide | Where you run it |
+|---|---|---|
+| Lab 5.2 (Canvas 5.2), about 60 min | [Week 5 Lab 5.2 Student Guide - Service Accounts and BigQuery from Compute Engine (PDF)](Week%205%20labs/service-accounts-bigquery) | Cloud Shell in the Vocareum Google Cloud lab, then SSH to the two VMs |
+
+The guide gives every command to paste, including the report script, so you do not need to download anything.
+`app/names.py` and `scripts/` in the same folder are there for reference and for teams that want to automate the lab afterwards.
 
 ## Ground rules
 
