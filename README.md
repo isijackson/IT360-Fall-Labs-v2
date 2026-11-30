@@ -1,7 +1,7 @@
 # IT 360 Cloud Integration: Fall 2026 Labs (v2)
 
 Lab guides, scripts, YAML and sample code for **IT 360 Cloud Integration** at Ensign College.
-Weeks 1 to 5 are published; later weeks are added as the course progresses.
+Weeks 1 to 6 are published: every lab of the course.
 
 ## Get the files
 
@@ -18,6 +18,7 @@ Weeks 1 to 5 are published; later weeks are added as the course progresses.
 | 3 | [Week 3 labs](Week%203%20labs) | Lab 1: Kubernetes on GKE with Helm and a NetworkPolicy. Lab 2: Docker and a Jenkins CI/CD pipeline |
 | 4 | [Week 4 labs](Week%204%20labs/timpanogos-timesheet) | The Timpanogos nurse timesheet: build and containerize it (Lab 1), deploy it to GKE with a private backend (Lab 2), secure it with Identity-Aware Proxy (Lab 3) |
 | 5 | [Week 5 labs](Week%205%20labs/service-accounts-bigquery) | Service accounts and BigQuery from Compute Engine: a VM queries BigQuery with no key file, and a VM without the role is refused (Lab 5.2) |
+| 6 | [Week 6 labs](Week%206%20labs/snowbird-lb-autoscaling) | Snowbird Pass Sales: a load balancer with a CDN and a failure drill (Lab 6.2), then autoscaling, load testing and monitoring (Lab 6.3) |
 
 ### Week 3 at a glance
 
@@ -53,6 +54,17 @@ Week 5 has one class session (Tuesday); Thursday is Thanksgiving. Start the lab 
 
 The guide gives every command to paste, including the report script, so you do not need to download anything.
 `app/names.py` and `scripts/` in the same folder are there for reference and for teams that want to automate the lab afterwards.
+
+### Week 6 at a glance
+
+Week 6 is the last week with class meetings. Week 6 items are due **Saturday, December 5**; the Week 7 final report, recorded presentation and Scrum report are due **Saturday, December 12** (11:59 p.m.).
+
+| Day | Lab | Student guide | Where you run it |
+|---|---|---|---|
+| Tue Dec 1 (classroom) | Lab 6.2 (Canvas 6.2), about 2 h | [Week 6 Lab 6.2 Student Guide - Load Balancer with DNS and CDN (PDF)](Week%206%20labs/snowbird-lb-autoscaling) | Cloud Shell, then SSH to lb-vm |
+| Thu Dec 3 (Zoom) | Lab 6.3 (Canvas 6.3), about 2 h | [Week 6 Lab 6.3 Student Guide - Autoscaling, Load Testing and Monitoring (PDF)](Week%206%20labs/snowbird-lb-autoscaling) | Cloud Shell, then SSH to locust-vm |
+
+Lab 6.2's first step downloads the folder into Cloud Shell for you. Keep the Lab 6.2 build running: Lab 6.3 scales the same servers. The Vocareum role cannot create firewall rules; if it refuses one, use a personal project or tell the instructor.
 
 ## Ground rules
 
