@@ -139,7 +139,7 @@ balancer → Application Load Balancer, Public, Global): a health check `web-hc`
 35.191.0.0/16, a backend service `web-backend` with the group as backend and **Cloud CDN
 enabled (cache mode "Cache static content")**, a URL map `web-map`, an HTTP and an HTTPS
 frontend on one global IP `web-cdn-ip`, and a Google-managed certificate `web-cert` for
-`<ip-with-dashes>.nip.io`. The group needs the named port `http:80`, which the script sets.
+`<CDN IP with dashes>.nip.io` (print it with `echo "https://${CDN//./-}.nip.io"`; for example `34-49-205-13.nip.io`). The group needs the named port `http:80`, which the script sets.
 
 ```bash
 CDN=$(gcloud compute addresses describe web-cdn-ip --global --format='value(address)')
@@ -159,7 +159,7 @@ managed balancer spreads by utilization, not per request. The certificate was st
 
 **Validation 3 (option B).** An `age:` header on the second `static.txt` request and
 `cacheHit True` in the log. Screenshot 2: Network services → Cloud CDN, `web-backend` as origin
-with cache mode Cache static content. Screenshot 3: the headers and the log. Screenshot 4: `https://<ip-with-dashes>.nip.io` in a
+with cache mode Cache static content. Screenshot 3: the headers and the log. Screenshot 4: the address from `echo "https://${CDN//./-}.nip.io"` in a
 browser with the lock icon once the certificate is ACTIVE.
 **Checkpoint.** Why does the home page never show `age:`? `web-startup.sh` sends
 `Cache-Control: public, max-age=3600` only for `static.txt`; the HTML has no cache header and
